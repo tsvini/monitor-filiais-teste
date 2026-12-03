@@ -1,0 +1,29 @@
+name: caca-bug-2
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'caca/**'
+      - '.github/workflows/caca-bug-2.yml'
+
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Vermelho na versão com bug
+        run: "! npx playwright test caca/bug-2.spec.ts"
+        env:
+          BASE_URL: "https://tsvini.github.io/flowdesk/lab/?temporada"
+      - name: Verde na versão corrigida
+        run: npx playwright test caca/bug-2.spec.ts
+        env:
+          BASE_URL: "https://tsvini.github.io/flowdesk/lab/?temporada&corrigido=m3x8"

@@ -1,0 +1,14 @@
+{
+  "name": "monitor-filiais",
+  "private": true,
+  "scripts": {
+    "test": "playwright test tests/",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.65.0",
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3"
+  }
+}
